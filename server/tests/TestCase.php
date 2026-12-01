@@ -12,6 +12,7 @@ abstract class TestCase extends BaseTestCase
     protected function setUp(): void
     {
         parent::setUp();
+        config(['mail.default' => 'smtp']);
         Mail::fake();
     }
 

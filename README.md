@@ -51,7 +51,12 @@ php artisan key:generate          # APP_KEY also encrypts PII fields and uploads
 ```
 
 Edit `server/.env` and fill in `DB_PASSWORD` (app user) and
-`DB_MIGRATOR_PASSWORD` (migrator). `.env` is gitignored, so never commit it.
+`DB_MIGRATOR_PASSWORD` (migrator). For local email verification, set
+`MAIL_USERNAME` to your Gmail address, `MAIL_PASSWORD` to a Gmail App Password,
+and `MAIL_FROM_ADDRESS` to that same Gmail address. The example uses Gmail SMTP;
+turn on 2-Step Verification and create an App Password at
+<https://myaccount.google.com/apppasswords>. `.env` is gitignored, so never
+commit it. Production uses Resend instead; see the Railway steps below.
 
 ```bash
 php artisan migrate --database=migrator                                  # creates tables

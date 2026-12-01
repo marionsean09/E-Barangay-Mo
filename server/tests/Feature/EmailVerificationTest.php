@@ -60,6 +60,18 @@ class EmailVerificationTest extends TestCase
         $this->postJson('/api/auth/login', ['email' => 'juan@example.com', 'password' => 'Secret123'])->assertOk();
     }
 
+    public function test_sign_up_does_not_claim_email_was_sent_with_log_mailer(): void
+    {
+        config(['mail.default' => 'log']);
+
+        $this->postJson('/api/auth/register', self::ACCOUNT)
+            ->assertStatus(503)
+            ->assertJsonPath('message', "We couldn't send the verification email right now. Please try again in a few minutes.");
+
+        $this->assertNull(User::first()->email_verified_at);
+        Mail::assertNothingOutgoing();
+    }
+
     public function test_code_dies_after_five_wrong_guesses(): void
     {
         $this->postJson('/api/auth/register', self::ACCOUNT)->assertCreated();

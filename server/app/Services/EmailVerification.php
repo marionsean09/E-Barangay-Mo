@@ -52,6 +52,10 @@ class EmailVerification
     /** Generates and emails a new code, unless a limit applies. Returns true if sent. */
     public function send(User $user): bool
     {
+        if (in_array(config('mail.default'), ['log', 'array'], true)) {
+            throw new \RuntimeException('The configured mailer does not deliver email.');
+        }
+
         if ($this->cooldownRemaining($user) > 0 || $this->hourlyWait($user->email) > 0) {
             return false;
         }
